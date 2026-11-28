@@ -93,8 +93,8 @@ async function createOrder(req, res) {
 }
 
 async function fakePay(req, res) {
-  if (process.env.NODE_ENV === 'production') {
-    return res.status(404).json({ message: 'Endpoint tapılmadı.' });
+  if (!fakePaymentEnabled) {
+    return res.status(403).json({ message: 'Saxta ödəniş production mühitində aktiv deyil.' });
   }
 
   const { result, token } = req.body || {};
