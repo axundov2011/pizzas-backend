@@ -4,10 +4,13 @@ const Pizza = require('../models/Pizza');
 const Order = require('../models/Order');
 
 const allowedTypes = new Set(['thin', 'traditional']);
+const fakePaymentEnabled =
+  process.env.NODE_ENV !== 'production' || process.env.ALLOW_FAKE_PAYMENT === 'true';
 
 async function createOrder(req, res) {
-  if (process.env.NODE_ENV === 'production') {
-    return res.status(503).json({ message: 'Saxta ödəniş production mühitində aktiv deyil.' });
+
+  if (!fakePaymentEnabled) {
+    return res.status(403).json({ message: 'Saxta ödəniş production mühitində aktiv deyil.' });
   }
 
   if (!req.user.card) {
