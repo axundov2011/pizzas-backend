@@ -7,9 +7,12 @@ const orderRoutes = require('./routes/orders');
 const authRoutes = require('./routes/auth');
 const userRoutes = require('./routes/users');
 
+const allowedOrigins = [process.env.CLIENT_URL, 'http://localhost:3000'].filter(Boolean);
+
 const app = express();
 
-app.use(cors());
+
+app.use(cors({ origin: allowedOrigins }));
 app.use(express.json({ limit: '100kb' }));
 app.use('/img', express.static(path.join(__dirname, '..', 'public', 'img')));
 
