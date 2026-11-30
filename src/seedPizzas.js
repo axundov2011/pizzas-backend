@@ -45,6 +45,20 @@ const sourcePizzas = [
   }
 ];
 
+function buildSeedPizzas() {
+  return sourcePizzas.map(({ title, imageUrl, price, category, rating, sizes, types }) => ({
+    name: title,
+    imageUrl,
+    category,
+    rating,
+    variants: sizes.flatMap((size, index) => types.map((type) => ({
+      size,
+      type: type === 0 ? 'thin' : 'traditional',
+      price: Math.round(price * [1, 1.2, 1.45][index])
+    })))
+  }));
+}
+
 async function seedPizzas() {
   if (!process.env.MONGODB_URI) {
     throw new Error('MONGODB_URI mühit dəyişəni təyin edilməyib.');
@@ -55,29 +69,22 @@ async function seedPizzas() {
     throw new Error('Pizzas kolleksiyası boş deyil; mövcud məlumatlar dəyişdirilmədi.');
   }
 
-  const pizzas = sourcePizzas.map(({ title, imageUrl, price, category, rating, sizes, types }) => ({
-    name: title,
-    imageUrl,
-    category,
-    rating,
-    variants: sizes.flatMap((size) => types.map((type) => ({
-      size,
-      type: type === 0 ? 'thin' : 'traditional',
-      price
-    })))
-  }));
-
+  const pizzas = buildSeedPizzas();
   await Pizza.insertMany(pizzas);
   console.log(`${pizzas.length} pizza MongoDB-yə əlavə edildi.`);
 }
 
-seedPizzas()
-  .catch((err) => {
-    console.error('Pizzaları əlavə etmək mümkün olmadı:', err.message);
-    process.exitCode = 1;
-  })
-  .finally(async () => {
-    if (mongoose.connection.readyState !== 0) {
-      await mongoose.disconnect();
-    }
-  });
+if (require.main === module) {
+  seedPizzas()
+    .catch((err) => {
+      console.error('Pizzaları əlavə etmək mümkün olmadı:', err.message);
+      process.exitCode = 1;
+    })
+    .finally(async () => {
+      if (mongoose.connection.readyState !== 0) {
+        await mongoose.disconnect();
+      }
+    });
+}
+
+module.exports = { buildSeedPizzas };

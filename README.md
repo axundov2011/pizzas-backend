@@ -20,7 +20,9 @@ Node.js, Express və MongoDB ilə pizza kataloqu və sifariş API-si.
 
    `npm start` inkişaf rejimi olmayan işə salma üçündür. Standart ünvan `http://localhost:5000`-dir.
 
-İlkin pizza məlumatlarını əlavə etmək üçün `npm run seed:pizzas` işlədin. Bu əmr yalnız `pizzas` kolleksiyası boş olduqda işləyir və mövcud pizzaları dəyişdirmir. İlkin məlumatlarda bütün ölçü və xəmir variantları üçün eyni qiymət istifadə olunur.
+İlkin pizza məlumatlarını əlavə etmək üçün `npm run seed:pizzas` işlədin. Bu əmr yalnız `pizzas` kolleksiyası boş olduqda işləyir və mövcud pizzaları dəyişdirmir. İlkin məlumatlarda hər pizzanın ilk ölçüsü baza qiymətindən, ikinci ölçüsü baza qiymətinin 120%-dən, üçüncü ölçüsü isə 145%-dən hesablanır və ən yaxın tam ədədə yuvarlaqlaşdırılır. Xəmir növü qiymətə təsir etmir.
+
+Əvvəldən əlavə edilmiş səkkiz ilkin pizzanın qiymətlərini bu qaydaya keçirmək üçün `npm run update:pizza-prices` işlədin. Əmr qiymətləri artıq yenilənmiş pizzaları ötürür və gözlənilmədən dəyişmiş variantlarla qarşılaşdıqda dayanır; əvvəlki sifarişlər dəyişmir.
 
 Şəkilləri `public/img` qovluğuna yerləşdirib `imageUrl`-də `/img/filename.jpg` kimi göstərə və ya xarici şəkil URL-lərindən istifadə edə bilərsiniz.
 
@@ -65,6 +67,7 @@ Pizza sənədi:
 
 - `GET /api/pizzas` — pizza siyahısı. `category`, `search`, `sortBy`, `order`, `page`, `limit` query parametrlərini qəbul edir. Misal: `/api/pizzas?category=2&search=pep&sortBy=price&order=asc&page=1&limit=4`. `sortBy` dəyərləri: `price`, `name`, `popularity`, `rating`. Cavabda `pizzas`, `totalItems` və `totalPages` qaytarılır.
 - `GET /api/pizzas/:id` — ID-yə görə tək pizza.
+- Frontend seçilmiş ölçü və xəmir növünə uyğun qiyməti pizza obyektinin `variants` siyahısından (`size`, `type`, `price`) götürməlidir. Sifarişin yekun qiymətini backend yenə bazadan hesablayır.
 - `GET /api/categories` — kateqoriyalar.
 - `POST /api/orders` — sifariş yaradır. Gövdə nümunəsi:
 

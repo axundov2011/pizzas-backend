@@ -7,7 +7,8 @@
     "start": "node src/server.js",
     "dev": "nodemon src/server.js",
     "seed:categories": "node src/seedCategories.js",
-    "seed:pizzas": "node src/seedPizzas.js"
+    "seed:pizzas": "node src/seedPizzas.js",
+    "update:pizza-prices": "node src/updatePizzaPrices.js"
   },
   "keywords": [],
   "author": "",
